@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4f7fb">
+<meta name="description" content="Créez un compte sans mot de passe et gérez vos Passkeys depuis un tableau de bord sécurisé.">
+<title>Passkey Manager - Votre compte sans mot de passe</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="Passkey Manager, accueil">
+    <span class="brand-mark" aria-hidden="true">P</span>
+    <span>Passkey Manager</span>
+  </a>
+</header>
+<main class="layout">
+  <section class="intro">
+    <p class="eyebrow">CONNEXION SANS MOT DE PASSE</p>
+    <h1>Votre compte.<br><span>Vos clés.</span></h1>
+    <p class="intro-copy">Créez un compte avec une Passkey, retrouvez vos clés enregistrées et gardez le contrôle de vos accès.</p>
+    <div class="trust-points">
+      <p><span aria-hidden="true">✓</span> Pas de mot de passe à mémoriser</p>
+      <p><span aria-hidden="true">✓</span> Gérez et révoquez vos Passkeys</p>
+      <p><span aria-hidden="true">✓</span> Votre clé privée reste sur votre appareil</p>
+    </div>
+  </section>
+  <section class="card" aria-label="Espace de connexion">
+    <div id="authPanel">
+      <p class="eyebrow">VOTRE ESPACE</p>
+      <h2>Bienvenue</h2>
+      <p class="section-copy">Connectez-vous ou créez votre compte avec une Passkey.</p>
+      <label for="username">Identifiant</label>
+      <input id="username" type="text" placeholder="ex. alexandre" autocomplete="username" minlength="3" maxlength="30" pattern="[A-Za-z0-9._-]+" required>
+      <p class="hint">3 à 30 caractères : lettres (majuscules ou minuscules), chiffres, point, tiret ou soulignement.</p>
+      <div class="actions">
+        <button id="loginBtn" class="button button-primary">Se connecter</button>
+        <button id="registerBtn" class="button button-secondary">Créer un compte</button>
+      </div>
+    </div>
+    <div id="accountPanel" hidden>
+      <p class="eyebrow">ESPACE PERSONNEL</p>
+      <h2>Bonjour, <span id="accountName"></span></h2>
+      <p class="section-copy">Consultez vos Passkeys ou ajoutez-en une autre pour éviter de perdre l’accès à votre compte.</p>
+      <div class="actions account-actions">
+        <button id="addPasskeyBtn" class="button button-primary">Ajouter une Passkey</button>
+        <button id="logoutBtn" class="button button-secondary">Se déconnecter</button>
+      </div>
+      <div class="passkeys-heading">
+        <h3>Vos Passkeys</h3>
+        <span id="passkeyCount" class="count"></span>
+      </div>
+      <div id="passkeysContainer" class="passkeys-list"></div>
+    </div>
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+  </section>
+</main>
+<footer>
+  <p>Les Passkeys utilisent WebAuthn et la cryptographie à clé publique.</p>
+</footer>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
